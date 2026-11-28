@@ -183,7 +183,60 @@
   .ty-photo img, .ty-toast{ transition: none; }
 }
 
-/* Блок «Індивідуально» — без попереднього перегляду, по центру */
+/* Блок «Індивідуально» — по центру; кроки в рядок */
 .ty-name-inner{ grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 80px 32px; }
+.ty-name-text{ width: 100%; max-width: 640px; }
 .ty-name-text > p{ margin-left: auto; margin-right: auto; }
-.ty-steps{ margin-left: auto; margin-right: auto; justify-items: start; width: fit-content; }
+.ty-steps{
+  max-width: none; width: 100%; margin: 44px 0 0;
+  grid-template-columns: repeat(3, 1fr); gap: 20px; justify-items: stretch;
+}
+.ty-steps li{ flex-direction: column; text-align: center; gap: 12px; align-items: center; }
+.ty-steps li span{ flex: 0 0 auto; width: 30px; height: 30px; }
+.ty-hero-link2{ margin-left: 28px; }
+
+/* ---------- Вибір: орнаменти / одяг ---------- */
+.ty-choose{ padding: 56px 0 8px; }
+.ty-choose-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.ty-choice{ display: block; text-decoration: none; color: inherit; background: var(--bg-alt); border-radius: 2px; overflow: hidden; }
+.ty-choice-photo{ display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #F0E8D8; }
+.ty-choice-photo img{ width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.ty-choice:nth-child(2) .ty-choice-photo img{ object-position: 50% 62%; }
+.ty-choice:hover .ty-choice-photo img{ transform: scale(1.04); }
+.ty-choice-body{ display: block; padding: 28px 30px 32px; }
+.ty-choice-title{ display: block; font-family: 'Fraunces', serif; font-size: clamp(26px, 3vw, 34px); margin: 4px 0 10px; }
+.ty-choice-text{ display: block; color: var(--ink-muted); font-size: 15.5px; max-width: 420px; }
+.ty-choice-go{ display: inline-block; margin-top: 18px; font-size: 14px; border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: color .2s ease, border-color .2s ease; }
+.ty-choice:hover .ty-choice-go{ color: var(--accent); border-color: var(--accent); }
+
+/* ---------- Одяг ---------- */
+.ty-prods{ padding: 56px 0 8px; }
+.ty-prod{ display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px; align-items: center; padding: 40px 0; border-bottom: 1px solid var(--line); }
+.ty-prod:first-child{ padding-top: 0; }
+.ty-prod-photos{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ty-prod-photos img{ width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; background: var(--bg-alt); }
+.ty-prod-body h2{ font-size: clamp(24px, 2.6vw, 32px); margin: 4px 0 8px; }
+.ty-prod-meta{ color: var(--ink-muted); font-size: 14.5px; margin: 0 0 20px; }
+.ty-chips{ list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+.ty-chips li{ border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 13.5px; }
+.ty-prod-price{ font-family: 'Fraunces', serif; font-size: 26px; margin-bottom: 4px; }
+.ty-btn-dark{ background: var(--ink); color: #fff; border-color: var(--ink); }
+.ty-btn-dark:hover{ background: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 900px){
+  .ty-prod{ grid-template-columns: 1fr; gap: 24px; }
+  .ty-choose-grid{ gap: 18px; }
+}
+@media (max-width: 720px){
+  .ty-choose-grid{ grid-template-columns: 1fr; }
+  .ty-choice-body{ padding: 22px 22px 26px; }
+}
+@media (max-width: 640px){
+  .ty-name-inner{ text-align: left; justify-items: stretch; }
+  .ty-name-text > p{ margin-left: 0; }
+  .ty-steps{ grid-template-columns: 1fr; gap: 14px; margin-top: 36px; }
+  .ty-steps li{ flex-direction: row; text-align: left; gap: 14px; }
+  .ty-steps li span{ flex: 0 0 30px; }
+  .ty-hero-link2{ margin-left: 0; display: block; width: fit-content; }
+  .ty-prod-photos{ gap: 10px; }
+}

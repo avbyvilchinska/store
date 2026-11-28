@@ -87,4 +87,9 @@
       copyText('Вітаю! Хочу індивідуальний орнамент зі своїм ім’ям.');
     });
   }
+
+  /* ---------- Кнопки «Замовити» на сторінці одягу ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.ty-prod .ty-btn[data-msg]'), function (b) {
+    b.addEventListener('click', function () { copyText(b.dataset.msg); });
+  });
 })();
