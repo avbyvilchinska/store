@@ -84,7 +84,7 @@
   var nameBtn = document.getElementById('tyNameBtn');
   if (nameBtn) {
     nameBtn.addEventListener('click', function () {
-      copyText('Вітаю! Хочу індивідуальний орнамент зі своїм ім’ям.');
+      copyText('Вітаю! Хочу своє слово на вишивці.');
     });
   }
 
