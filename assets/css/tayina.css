@@ -182,3 +182,8 @@
   .ty-dialog[open]{ animation: none; }
   .ty-photo img, .ty-toast{ transition: none; }
 }
+
+/* Блок «Індивідуально» — без попереднього перегляду, по центру */
+.ty-name-inner{ grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 80px 32px; }
+.ty-name-text > p{ margin-left: auto; margin-right: auto; }
+.ty-steps{ margin-left: auto; margin-right: auto; justify-items: start; width: fit-content; }

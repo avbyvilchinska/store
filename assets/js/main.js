@@ -355,7 +355,7 @@
 
 })();
 
-// ТАЇНА: додає пункт «ТАЇНА» в шапку й меню на всіх сторінках одразу після «Вишивки»
+// TAЇNA: додає пункт «TAЇNA» в шапку й меню на всіх сторінках одразу після «Вишивки»
 (function(){
   try {
     var links = document.querySelectorAll('.main-nav a[href$="embroidery/index.html"], .menu-links a[href$="embroidery/index.html"]');
@@ -364,7 +364,7 @@
       if(box.querySelector('a[href$="tayina/index.html"]')) return;
       var a = document.createElement('a');
       a.href = src.getAttribute('href').replace('embroidery/index.html', 'tayina/index.html');
-      a.textContent = 'ТАЇНА';
+      a.textContent = 'TAЇNA';
       src.insertAdjacentElement('afterend', a);
     });
   } catch(e){}
