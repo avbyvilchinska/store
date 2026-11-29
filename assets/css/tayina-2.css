@@ -1,0 +1,287 @@
+/* ТАЇНА — стилі сторінки tayina/index.html
+   Використовує змінні та шрифти з style.css */
+
+/* ---------- Hero ---------- */
+.ty-hero h1{ letter-spacing: 0.16em; text-transform: uppercase; }
+.ty-hero-link{
+  display: inline-block; margin-top: 22px;
+  font-size: 14px; text-decoration: none; color: var(--ink);
+  border-bottom: 1px solid var(--ink); padding-bottom: 2px;
+  transition: color .2s ease, border-color .2s ease;
+}
+.ty-hero-link:hover{ color: var(--accent); border-color: var(--accent); }
+
+/* ---------- Блок «Ваше ім’я» ---------- */
+.ty-name{
+  background: var(--dark); color: var(--dark-ink);
+  margin-top: 56px; scroll-margin-top: 70px;
+}
+.ty-name-inner{
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+  align-items: center; padding: 88px 32px;
+}
+.ty-name .kicker{ color: var(--accent); }
+.ty-name h2{ font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 16px; color: #fff; }
+.ty-name-text > p{ color: rgba(237,232,224,.74); font-size: 16px; max-width: 460px; }
+
+.ty-form{ margin-top: 32px; max-width: 460px; }
+.ty-form label{
+  display: block; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase;
+  color: rgba(237,232,224,.6); margin-bottom: 8px;
+}
+.ty-form input{
+  width: 100%; background: transparent; color: #fff;
+  border: 0; border-bottom: 1px solid rgba(237,232,224,.4); border-radius: 0;
+  font-family: 'Fraunces', serif; font-size: 26px; padding: 6px 0 10px;
+  outline: none; transition: border-color .2s ease;
+}
+.ty-form input::placeholder{ color: rgba(237,232,224,.32); }
+.ty-form input:focus{ border-bottom-color: var(--accent); }
+
+.ty-btn{
+  display: inline-block; margin-top: 22px;
+  background: var(--dark-ink); color: var(--dark);
+  text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: .01em;
+  padding: 15px 28px; border-radius: 2px; border: 1px solid var(--dark-ink);
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+  text-align: center;
+}
+.ty-btn:hover{ background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.ty-steps{
+  list-style: none; padding: 0; margin: 40px 0 0; max-width: 460px;
+  display: grid; gap: 12px; font-size: 14.5px; color: rgba(237,232,224,.78);
+}
+.ty-steps li{ display: flex; align-items: center; gap: 14px; }
+.ty-steps li span{
+  flex: 0 0 26px; height: 26px; border-radius: 50%;
+  border: 1px solid rgba(237,232,224,.4);
+  display: grid; place-items: center;
+  font-family: 'Fraunces', serif; font-size: 13px; color: #fff;
+}
+
+.ty-preview{
+  background-color: #F0E8D8;
+  background-image:
+    repeating-linear-gradient(0deg,  rgba(120,100,70,.09) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(120,100,70,.09) 0 1px, transparent 1px 4px);
+  border-radius: 2px;
+  padding: 44px 28px;
+  min-height: 280px;
+  display: grid; place-items: center;
+  box-shadow: 0 24px 60px rgba(0,0,0,.35);
+}
+.ty-preview canvas{ display: block; width: 100%; height: 190px; }
+.ty-preview.is-demo canvas{ opacity: .5; }
+.ty-preview-note{
+  margin: 16px 0 0; font-size: 13px; color: rgba(237,232,224,.55); max-width: 420px;
+}
+
+/* ---------- Каталог символів ---------- */
+.ty-catalog{ padding: 88px 0 100px; }
+.ty-grid{
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px;
+}
+.ty-card{
+  appearance: none; -webkit-appearance: none;
+  background: none; border: 0; padding: 0; margin: 0;
+  font: inherit; color: inherit; text-align: left; cursor: pointer;
+  display: flex; flex-direction: column;
+  -webkit-tap-highlight-color: transparent;
+}
+.ty-photo{
+  display: block; aspect-ratio: 1 / 1; overflow: hidden;
+  background: #F0E8D8; border-radius: 2px; margin-bottom: 14px;
+}
+.ty-photo img{ width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.ty-card:hover .ty-photo img{ transform: scale(1.045); }
+.ty-card:focus-visible{ outline: 2px solid var(--accent); outline-offset: 4px; }
+.ty-label{
+  font-family: 'Fraunces', serif; font-size: 17px; letter-spacing: .01em;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.ty-label::after{
+  content: '→'; font-family: 'Work Sans', sans-serif; font-size: 14px;
+  color: var(--ink-muted); opacity: 0; transform: translateX(-4px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.ty-card:hover .ty-label::after, .ty-card:focus-visible .ty-label::after{ opacity: 1; transform: none; }
+
+/* ---------- Вікно перегляду ---------- */
+.ty-dialog{
+  border: 0; padding: 0; margin: auto;
+  width: min(940px, calc(100vw - 32px)); max-height: calc(100vh - 32px);
+  background: var(--bg); color: var(--ink); border-radius: 3px; overflow: auto;
+  box-shadow: 0 30px 80px rgba(0,0,0,.4);
+}
+.ty-dialog::backdrop{ background: rgba(20,18,16,.74); backdrop-filter: blur(3px); }
+.ty-dialog[open]{ animation: tyIn .28s ease; }
+@keyframes tyIn{ from{ opacity: 0; transform: translateY(10px); } to{ opacity: 1; transform: none; } }
+.ty-d-grid{ display: grid; grid-template-columns: 1.1fr 1fr; }
+.ty-d-img{ aspect-ratio: 1 / 1; background: #F0E8D8; }
+.ty-d-img img{ width: 100%; height: 100%; object-fit: cover; }
+.ty-d-body{ padding: 48px 40px 32px; display: flex; flex-direction: column; justify-content: center; }
+.ty-d-title{ font-size: clamp(30px, 4vw, 44px); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 18px; }
+.ty-d-text{
+  font-family: 'Fraunces', serif; font-style: italic; font-size: 19px; line-height: 1.5;
+  color: var(--ink-muted); margin: 0 0 6px;
+}
+.ty-dialog .ty-btn{ background: var(--ink); color: #fff; border-color: var(--ink); align-self: flex-start; margin-top: 26px; }
+.ty-dialog .ty-btn:hover{ background: var(--accent); border-color: var(--accent); }
+.ty-d-hint{ font-size: 13px; color: var(--ink-muted); margin: 14px 0 0; max-width: 340px; }
+.ty-d-nav{
+  display: flex; align-items: center; gap: 14px; margin-top: 36px; padding-top: 18px;
+  border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-muted);
+}
+.ty-d-nav button{
+  width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 16px;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.ty-d-nav button:hover{ background: var(--ink); color: #fff; border-color: var(--ink); }
+.ty-d-close{
+  position: absolute; top: 10px; right: 12px; z-index: 2;
+  width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255,255,255,.92); color: var(--ink); font-size: 26px; line-height: 1;
+}
+.ty-d-close:hover{ background: var(--ink); color: #fff; }
+
+/* ---------- Повідомлення ---------- */
+.ty-toast{
+  position: fixed; left: 50%; bottom: 28px; z-index: 200;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  background: var(--dark); color: #fff; font-size: 14px;
+  padding: 12px 20px; border-radius: 2px; max-width: calc(100vw - 32px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.ty-toast.show{ opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 900px){
+  .ty-grid{ grid-template-columns: repeat(3, 1fr); gap: 28px 18px; }
+  .ty-name-inner{ grid-template-columns: 1fr; gap: 44px; padding: 64px 32px; }
+}
+@media (max-width: 720px){
+  .ty-d-grid{ grid-template-columns: 1fr; }
+  .ty-d-body{ padding: 26px 22px 22px; }
+  .ty-d-img{ aspect-ratio: auto; max-height: 52vh; }
+  .ty-dialog{ max-height: calc(100vh - 24px); }
+}
+@media (max-width: 640px){
+  .ty-name-inner{ padding: 56px 20px; }
+  .ty-preview{ padding: 32px 16px; min-height: 220px; }
+  .ty-btn{ display: block; }
+  .ty-dialog .ty-btn{ align-self: stretch; }
+}
+@media (max-width: 560px){
+  .ty-grid{ grid-template-columns: 1fr 1fr; gap: 22px 14px; }
+  .ty-label{ font-size: 15px; }
+  .ty-catalog{ padding: 64px 0 72px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .ty-dialog[open]{ animation: none; }
+  .ty-photo img, .ty-toast{ transition: none; }
+}
+
+/* Блок «Індивідуально» — по центру; кроки в рядок */
+.ty-name-inner{ grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 80px 32px; }
+.ty-name-text{ width: 100%; max-width: 640px; }
+.ty-name-text > p{ margin-left: auto; margin-right: auto; }
+.ty-steps{
+  max-width: none; width: 100%; margin: 44px 0 0;
+  grid-template-columns: repeat(3, 1fr); gap: 20px; justify-items: stretch;
+}
+.ty-steps li{ flex-direction: column; text-align: center; gap: 12px; align-items: center; }
+.ty-steps li span{ flex: 0 0 auto; width: 30px; height: 30px; }
+.ty-hero-link2{ margin-left: 28px; }
+
+/* ---------- Вибір: орнаменти / одяг ---------- */
+.ty-choose{ padding: 56px 0 8px; }
+.ty-choose-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.ty-choice{ display: block; text-decoration: none; color: inherit; background: var(--bg-alt); border-radius: 2px; overflow: hidden; }
+.ty-choice-photo{ display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #F0E8D8; }
+.ty-choice-photo img{ width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.ty-choice:nth-child(2) .ty-choice-photo img{ object-position: 50% 62%; }
+.ty-choice:hover .ty-choice-photo img{ transform: scale(1.04); }
+.ty-choice-body{ display: block; padding: 28px 30px 32px; }
+.ty-choice-title{ display: block; font-family: 'Fraunces', serif; font-size: clamp(26px, 3vw, 34px); margin: 4px 0 10px; }
+.ty-choice-text{ display: block; color: var(--ink-muted); font-size: 15.5px; max-width: 420px; }
+.ty-choice-go{ display: inline-block; margin-top: 18px; font-size: 14px; border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: color .2s ease, border-color .2s ease; }
+.ty-choice:hover .ty-choice-go{ color: var(--accent); border-color: var(--accent); }
+
+/* ---------- Одяг ---------- */
+.ty-prods{ padding: 56px 0 8px; }
+.ty-prod{ display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px; align-items: center; padding: 40px 0; border-bottom: 1px solid var(--line); }
+.ty-prod:first-child{ padding-top: 0; }
+.ty-prod-photos{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ty-prod-photos img{ width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; background: var(--bg-alt); }
+.ty-prod-body h2{ font-size: clamp(24px, 2.6vw, 32px); margin: 4px 0 8px; }
+.ty-prod-meta{ color: var(--ink-muted); font-size: 14.5px; margin: 0 0 20px; }
+.ty-chips{ list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+.ty-chips li{ border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 13.5px; }
+.ty-prod-price{ font-family: 'Fraunces', serif; font-size: 26px; margin-bottom: 4px; }
+.ty-btn-dark{ background: var(--ink); color: #fff; border-color: var(--ink); }
+.ty-btn-dark:hover{ background: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 900px){
+  .ty-prod{ grid-template-columns: 1fr; gap: 24px; }
+  .ty-choose-grid{ gap: 18px; }
+}
+@media (max-width: 720px){
+  .ty-choose-grid{ grid-template-columns: 1fr; }
+  .ty-choice-body{ padding: 22px 22px 26px; }
+}
+@media (max-width: 640px){
+  .ty-name-inner{ text-align: left; justify-items: stretch; }
+  .ty-name-text > p{ margin-left: 0; }
+  .ty-steps{ grid-template-columns: 1fr; gap: 14px; margin-top: 36px; }
+  .ty-steps li{ flex-direction: row; text-align: left; gap: 14px; }
+  .ty-steps li span{ flex: 0 0 30px; }
+  .ty-hero-link2{ margin-left: 0; display: block; width: fit-content; }
+  .ty-prod-photos{ gap: 10px; }
+}
+
+/* одне фото на футболку (без бирок) */
+.ty-prod{ grid-template-columns: minmax(0, 420px) 1fr; gap: 56px; }
+.ty-prod-photos{ grid-template-columns: 1fr; }
+@media (max-width: 900px){ .ty-prod{ grid-template-columns: 1fr; gap: 24px; } .ty-prod-photos{ max-width: 460px; } }
+
+/* адреса в блоці «Хочеш своє слово?» */
+.ty-addr{ margin: 22px auto 0 !important; text-align: center; font-size: 14.5px; }
+.ty-addr a{ color: rgba(237,232,224,.85); text-decoration: none; border-bottom: 1px solid rgba(237,232,224,.35); padding-bottom: 2px; }
+.ty-addr a::before{ content: '📍 '; }
+.ty-addr a:hover{ color: #fff; border-color: var(--accent); }
+.ty-name-text .ty-btn{ margin-top: 28px; }
+
+/* «Що можна зашифрувати» / «Ідеальний подарунок» */
+.ty-info{ padding: 56px 0 0; }
+.ty-info-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.ty-info-card{ background: var(--bg-alt); border-radius: 2px; padding: 36px 34px; }
+.ty-info-card h2{ font-size: clamp(22px, 2.4vw, 28px); margin: 0 0 18px; }
+.ty-info-card p{ font-family: 'Fraunces', serif; font-style: italic; font-size: 19px; line-height: 1.55; color: var(--ink-muted); margin: 0; }
+.ty-info-card .ty-chips{ margin: 0; }
+.ty-info-card .ty-chips li{ background: #fff; }
+@media (max-width: 720px){
+  .ty-info{ padding: 40px 0 0; }
+  .ty-info-grid{ grid-template-columns: 1fr; gap: 16px; }
+  .ty-info-card{ padding: 26px 22px; }
+}
+@media (max-width: 640px){ .ty-addr{ text-align: left; margin-left: 0 !important; } }
+
+/* футболка з двома фото (спина + перед) */
+
+/* Галерея зі свайпом: спочатку перед, потім спина */
+.ty-gallery{ position: relative; }
+.ty-g-track{ display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.ty-g-track::-webkit-scrollbar{ display: none; }
+.ty-g-track img{ flex: 0 0 100%; width: 100%; scroll-snap-align: center; aspect-ratio: 3 / 4; object-fit: cover; background: var(--bg-alt); }
+.ty-g-arrow{ position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; border-radius: 50%; cursor: pointer; background: rgba(255,255,255,.92); color: var(--ink); font-size: 22px; line-height: 1; z-index: 2; }
+.ty-g-arrow.left{ left: 10px; } .ty-g-arrow.right{ right: 10px; }
+.ty-g-arrow:hover{ background: var(--ink); color: #fff; }
+.ty-g-dots{ position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 8px; z-index: 2; }
+.ty-g-dots button{ width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.6); cursor: pointer; }
+.ty-g-dots button.active{ background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+@media (hover: none){ .ty-g-arrow{ display: none; } }
+
+.ty-prod-photos{ min-width: 0; }
+.ty-gallery{ min-width: 0; width: 100%; }
