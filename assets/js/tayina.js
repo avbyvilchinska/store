@@ -92,4 +92,21 @@
   Array.prototype.forEach.call(document.querySelectorAll('.ty-prod .ty-btn[data-msg]'), function (b) {
     b.addEventListener('click', function () { copyText(b.dataset.msg); });
   });
+
+  /* ---------- Галерея зі свайпом ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.ty-gallery'), function (g) {
+    var track = g.querySelector('.ty-g-track');
+    var dots = g.querySelectorAll('.ty-g-dots button');
+    var n = track.children.length;
+    function cur() { return Math.round(track.scrollLeft / track.clientWidth); }
+    function go(i) { i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }
+    track.addEventListener('scroll', function () {
+      var c = cur();
+      Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle('active', k === c); });
+    }, { passive: true });
+    Array.prototype.forEach.call(dots, function (d, k) { d.addEventListener('click', function () { go(k); }); });
+    var l = g.querySelector('.ty-g-arrow.left'), r = g.querySelector('.ty-g-arrow.right');
+    if (l) l.addEventListener('click', function () { go(cur() - 1); });
+    if (r) r.addEventListener('click', function () { go(cur() + 1); });
+  });
 })();
